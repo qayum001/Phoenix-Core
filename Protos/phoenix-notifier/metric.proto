@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/empty.proto";
+import "common/id.proto";
+
+message CreateMetricAddressRequest {
+  Id metricId = 1;
+  Id addressId = 2;
+}
+
+message CreateMetricAddressResponse {
+  Id id = 1;
+  Id metricId = 2;
+  Id addressId = 3;
+}
+
+service MetricAddressService {
+  rpc CreateMetricAddress(CreateMetricAddressRequest) returns (CreateMetricAddressResponse);
+  rpc GetMetricAddress(Id) returns (CreateMetricAddressResponse);
+  rpc DeleteMetricAddress(Id) returns (Empty);
+}

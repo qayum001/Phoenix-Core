@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  
+  <ItemGroup>
+    <InternalsVisibleTo Include="Phoenix.Core.Api.Test" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="Testing.DbContext.DisableTransactions" Value="false" Trim="true"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../Persistence/Phoenix.Core.Persistence/Phoenix.Core.Persistence.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Phoenix.Core.MessageBroker\Phoenix.Core.MessageBroker.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Phoenix.Core.Scheduler\Phoenix.Core.Scheduler.csproj" />
+    <ProjectReference Include="..\Phoenix.Core.Protos\Phoenix.Core.Protos.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="..\..\..\Protos\phoenix-notifier\">
+      <Link>Protos\phoenix-notifier</Link>
+    </Folder>
+  </ItemGroup>
+  
+</Project>

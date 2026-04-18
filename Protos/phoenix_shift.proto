@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/id.proto";
+import "common/empty.proto";
+
+message CreateShiftRequest{
+  Id userId = 1;
+  Id teamId = 2;
+  int64 startDate = 3;
+  int64 endDate = 4;
+  ShiftType shiftType = 5;
+}
+
+message ShiftListResponse{
+  repeated ShiftResponse shifts = 1;
+}
+
+message ShiftResponse{
+  Id shiftId = 1;
+  Id userId = 2;
+  Id teamId = 3;
+  int64 startDate = 4;
+  int64 endDate = 5;
+  ShiftType shiftType = 6;
+}
+
+enum ShiftType {
+  Primary = 0;
+  Secondary = 1;
+  Shadow = 2;
+}
+
+service ShiftService{
+  rpc CreateShift(CreateShiftRequest) returns (ShiftResponse);
+  rpc GetTeamShifts(Id) returns (ShiftListResponse);
+  rpc DeleteShift(Id) returns (Empty);
+}

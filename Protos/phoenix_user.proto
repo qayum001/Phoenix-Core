@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+import "common/empty.proto";
+import "common/id.proto";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+message UserResponse {
+  Id id = 1;
+  string email = 2;
+  string login = 3;
+  string name = 4;
+  string surname = 5;
+  string role = 6;
+  string mobilePhone = 7;
+  string telegramLogin = 8;
+}
+
+message UsersResponse {
+  repeated UserResponse users = 1;
+}
+
+message CreateUserRequest {
+  string email = 1;
+  string login = 2;
+  string password = 3;
+  string name = 4;
+  string surname = 5;
+  string role = 6;
+  string mobilePhone = 7;
+  string telegramLogin = 8; // TODO: это прото для Phoenix.Core?
+}
+
+service UserService {
+  rpc GetUser(Id) returns (UserResponse);
+  rpc GetUsers(Empty) returns (UsersResponse);
+  rpc CreateUser(CreateUserRequest) returns (UserResponse);
+  rpc DeleteUser(Id) returns (Empty);
+}

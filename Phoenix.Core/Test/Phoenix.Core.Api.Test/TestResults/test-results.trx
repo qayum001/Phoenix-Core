@@ -1,0 +1,1318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="86f7f3a0-dc5c-4012-8b46-63a5fd6bfecd" name="qayum@LEGION 2026-02-05 14:31:00" runUser="LEGION\qayum" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-02-05T14:31:00.4888997+05:00" queuing="2026-02-05T14:31:00.4889001+05:00" start="2026-02-05T14:30:58.4170785+05:00" finish="2026-02-05T14:32:24.9430752+05:00" />
+  <TestSettings name="default" id="d351bcd4-3dc5-4643-8844-4eb7f0aea9e0">
+    <Deployment runDeploymentRoot="qayum_LEGION_2026-02-05_14_31_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="579cede1-d089-4e82-83b7-33011a7630d1" testId="9be7ddc7-9336-ac8b-81bc-3200bed2aeba" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_Unit" computerName="LEGION" duration="00:00:18.0795947" startTime="2026-02-05T14:31:48.7121154+05:00" endTime="2026-02-05T14:31:48.7121156+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="579cede1-d089-4e82-83b7-33011a7630d1">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+-------- System.TimeoutException : Timeout during reading attempt</Message>
+          <StackTrace>   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs:line 18&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 29&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_Unit() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 39&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+----- Inner Stack Trace -----&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4b277b15-cfd0-45a4-8807-ae404ffcd36e" testId="7eb9245f-7890-8b70-0d00-a216171b4157" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.RemoveUnit_ShouldRemove_UnitFromDatabase" computerName="LEGION" duration="00:00:18.0710006" startTime="2026-02-05T14:32:24.8731562+05:00" endTime="2026-02-05T14:32:24.8731564+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b277b15-cfd0-45a4-8807-ae404ffcd36e">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+-------- System.TimeoutException : Timeout during reading attempt</Message>
+          <StackTrace>   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs:line 18&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 29&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.RemoveUnit_ShouldRemove_UnitFromDatabase() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 149&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+----- Inner Stack Trace -----&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="32bd9ab2-16f6-4247-acc0-ec9c8368d058" testId="b6b904f7-ce37-27f7-8568-3615b7f7a7d2" testName="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule" computerName="LEGION" duration="00:00:16.1279762" startTime="2026-02-05T14:31:15.3235018+05:00" endTime="2026-02-05T14:31:15.3235022+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32bd9ab2-16f6-4247-acc0-ec9c8368d058">
+      <Output>
+        <ErrorInfo>
+          <Message>System.TimeoutException : The operation has timed out.</Message>
+          <StackTrace>   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs:line 70&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="73486c8d-bf9c-4d27-b9fe-3c062a8db243" testId="eaea0b19-17a7-07ae-9367-207bbffb9ba9" testName="Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits" computerName="LEGION" duration="00:00:19.1648640" startTime="2026-02-05T14:31:18.3492099+05:00" endTime="2026-02-05T14:31:18.3492102+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="73486c8d-bf9c-4d27-b9fe-3c062a8db243">
+      <Output>
+        <ErrorInfo>
+          <Message>Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+---- System.TimeoutException : Timeout during reading attempt</Message>
+          <StackTrace>   at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs:line 25&#xD;
+   at Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs:line 41&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d530197e-24fe-4c85-915f-a4cdabc1b563" testId="f87105a6-2b3b-f555-7ed9-2317b6e21119" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_InternalServerErrorException" computerName="LEGION" duration="00:00:00.3924679" startTime="2026-02-05T14:30:59.5771970+05:00" endTime="2026-02-05T14:30:59.5773120+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d530197e-24fe-4c85-915f-a4cdabc1b563" />
+    <UnitTestResult executionId="27e14cd0-c0e6-4b38-b595-f0e57b32a8c6" testId="b9308b64-3234-a041-7754-10ff74cb3c79" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateUnit_ShouldReturnValidResponse_WhenDataIsValid" computerName="LEGION" duration="00:00:18.0876804" startTime="2026-02-05T14:32:06.8008619+05:00" endTime="2026-02-05T14:32:06.8008621+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27e14cd0-c0e6-4b38-b595-f0e57b32a8c6">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+-------- System.TimeoutException : Timeout during reading attempt</Message>
+          <StackTrace>   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs:line 18&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 29&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateUnit_ShouldReturnValidResponse_WhenDataIsValid() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 116&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+----- Inner Stack Trace -----&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="aa43de0a-8e76-4286-b3d9-db638fbb4c04" testId="94c7eeb8-da09-2146-433e-697a9a26f439" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_NotFoundException" computerName="LEGION" duration="00:00:15.9292397" startTime="2026-02-05T14:31:15.5097064+05:00" endTime="2026-02-05T14:31:15.5097066+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa43de0a-8e76-4286-b3d9-db638fbb4c04">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: NotFound&#xD;
+Actual:   Internal</Message>
+          <StackTrace>   at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_NotFoundException() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 69&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="be194c0f-44b8-4d5d-bb42-4bbb84b280fe" testId="a27dd3c3-a106-fb35-7419-05e5ab50f52e" testName="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift" computerName="LEGION" duration="00:00:15.0038337" startTime="2026-02-05T14:31:48.4526997+05:00" endTime="2026-02-05T14:31:48.4526998+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be194c0f-44b8-4d5d-bb42-4bbb84b280fe">
+      <Output>
+        <ErrorInfo>
+          <Message>System.TimeoutException : The operation has timed out.</Message>
+          <StackTrace>   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs:line 28&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e10c5157-fb5d-4d40-80d1-9360e59dc789" testId="519babab-428f-dd24-6b79-817d8fc65c24" testName="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts" computerName="LEGION" duration="00:00:18.1286777" startTime="2026-02-05T14:31:33.4492314+05:00" endTime="2026-02-05T14:31:33.4492317+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e10c5157-fb5d-4d40-80d1-9360e59dc789">
+      <Output>
+        <ErrorInfo>
+          <Message>Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+---- System.TimeoutException : Timeout during reading attempt</Message>
+          <StackTrace>   at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs:line 138&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b278b626-276a-47f5-84b2-700210317320" testId="044b9595-c43d-149f-4b07-c47b8eb5c671" testName="Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter" computerName="LEGION" duration="00:00:15.0089668" startTime="2026-02-05T14:31:33.3588831+05:00" endTime="2026-02-05T14:31:33.3588836+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b278b626-276a-47f5-84b2-700210317320">
+      <Output>
+        <ErrorInfo>
+          <Message>System.TimeoutException : The operation has timed out.</Message>
+          <StackTrace>   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs:line 50&#xD;
+   at Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs:line 79&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="049ab5b0-dcba-486b-9acb-db5a70e94dbd" testId="485512c9-7320-8173-b572-8e59d243e245" testName="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnits_ShouldHandle_InternalServerError" computerName="LEGION" duration="00:00:15.1200817" startTime="2026-02-05T14:31:30.6315541+05:00" endTime="2026-02-05T14:31:30.6315543+05:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="049ab5b0-dcba-486b-9acb-db5a70e94dbd">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+---- System.TimeoutException : The operation has timed out.</Message>
+          <StackTrace>   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs:line 18&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 29&#xD;
+   at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnits_ShouldHandle_InternalServerError() in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs:line 87&#xD;
+--- End of stack trace from previous location ---&#xD;
+----- Inner Stack Trace -----&#xD;
+   at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+   at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+   at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="a27dd3c3-a106-fb35-7419-05e5ab50f52e">
+      <Execution id="be194c0f-44b8-4d5d-bb42-4bbb84b280fe" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests" name="AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="b6b904f7-ce37-27f7-8568-3615b7f7a7d2">
+      <Execution id="32bd9ab2-16f6-4247-acc0-ec9c8368d058" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests" name="ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_Unit" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="9be7ddc7-9336-ac8b-81bc-3200bed2aeba">
+      <Execution id="579cede1-d089-4e82-83b7-33011a7630d1" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="GetUnit_ShouldReturn_Unit" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_NotFoundException" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="94c7eeb8-da09-2146-433e-697a9a26f439">
+      <Execution id="aa43de0a-8e76-4286-b3d9-db638fbb4c04" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="GetUnit_ShouldReturn_NotFoundException" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="519babab-428f-dd24-6b79-817d8fc65c24">
+      <Execution id="e10c5157-fb5d-4d40-80d1-9360e59dc789" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests" name="ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="044b9595-c43d-149f-4b07-c47b8eb5c671">
+      <Execution id="b278b626-276a-47f5-84b2-700210317320" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Incidents.IncidentTests" name="CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="eaea0b19-17a7-07ae-9367-207bbffb9ba9">
+      <Execution id="73486c8d-bf9c-4d27-b9fe-3c062a8db243" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Incidents.IncidentTests" name="GetBusinessUnitHardDependedUnits_ReturnsTechUnits" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateUnit_ShouldReturnValidResponse_WhenDataIsValid" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="b9308b64-3234-a041-7754-10ff74cb3c79">
+      <Execution id="27e14cd0-c0e6-4b38-b595-f0e57b32a8c6" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="CreateUnit_ShouldReturnValidResponse_WhenDataIsValid" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_InternalServerErrorException" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="f87105a6-2b3b-f555-7ed9-2317b6e21119">
+      <Execution id="d530197e-24fe-4c85-915f-a4cdabc1b563" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="GetUnit_ShouldReturn_InternalServerErrorException" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.RemoveUnit_ShouldRemove_UnitFromDatabase" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="7eb9245f-7890-8b70-0d00-a216171b4157">
+      <Execution id="4b277b15-cfd0-45a4-8807-ae404ffcd36e" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="RemoveUnit_ShouldRemove_UnitFromDatabase" />
+    </UnitTest>
+    <UnitTest name="Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnits_ShouldHandle_InternalServerError" storage="c:\projects\backend\lc\phoenix-core-v2\phoenix.core\test\phoenix.core.api.test\bin\debug\net10.0\phoenix.core.api.test.dll" id="485512c9-7320-8173-b572-8e59d243e245">
+      <Execution id="049ab5b0-dcba-486b-9acb-db5a70e94dbd" />
+      <TestMethod codeBase="C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\bin\Debug\net10.0\Phoenix.Core.Api.Test.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Phoenix.Core.Api.Test.Units.UnitServiceTests" name="GetUnits_ShouldHandle_InternalServerError" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="9be7ddc7-9336-ac8b-81bc-3200bed2aeba" executionId="579cede1-d089-4e82-83b7-33011a7630d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7eb9245f-7890-8b70-0d00-a216171b4157" executionId="4b277b15-cfd0-45a4-8807-ae404ffcd36e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6b904f7-ce37-27f7-8568-3615b7f7a7d2" executionId="32bd9ab2-16f6-4247-acc0-ec9c8368d058" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="eaea0b19-17a7-07ae-9367-207bbffb9ba9" executionId="73486c8d-bf9c-4d27-b9fe-3c062a8db243" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f87105a6-2b3b-f555-7ed9-2317b6e21119" executionId="d530197e-24fe-4c85-915f-a4cdabc1b563" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9308b64-3234-a041-7754-10ff74cb3c79" executionId="27e14cd0-c0e6-4b38-b595-f0e57b32a8c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94c7eeb8-da09-2146-433e-697a9a26f439" executionId="aa43de0a-8e76-4286-b3d9-db638fbb4c04" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a27dd3c3-a106-fb35-7419-05e5ab50f52e" executionId="be194c0f-44b8-4d5d-bb42-4bbb84b280fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="519babab-428f-dd24-6b79-817d8fc65c24" executionId="e10c5157-fb5d-4d40-80d1-9360e59dc789" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="044b9595-c43d-149f-4b07-c47b8eb5c671" executionId="b278b626-276a-47f5-84b2-700210317320" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="485512c9-7320-8173-b572-8e59d243e245" executionId="049ab5b0-dcba-486b-9acb-db5a70e94dbd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="11" executed="11" passed="1" failed="10" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.2)&#xD;
+[xUnit.net 00:00:00.09]   Discovering: Phoenix.Core.Api.Test&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  Phoenix.Core.Api.Test&#xD;
+[xUnit.net 00:00:00.14]   Starting:    Phoenix.Core.Api.Test&#xD;
+info: Quartz.Core.SchedulerSignalerImpl[0]&#xD;
+      Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl&#xD;
+info: Quartz.Core.SchedulerSignalerImpl[0]&#xD;
+      Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl&#xD;
+info: Quartz.Core.SchedulerSignalerImpl[0]&#xD;
+      Initialized Scheduler Signaller of type: Quartz.Core.SchedulerSignalerImpl&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Quartz Scheduler created&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Quartz Scheduler created&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Quartz Scheduler created&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      JobFactory set to: Quartz.Simpl.MicrosoftDependencyInjectionJobFactory&#xD;
+info: Quartz.Simpl.RAMJobStore[0]&#xD;
+      RAMJobStore initialized.&#xD;
+info: Quartz.Simpl.RAMJobStore[0]&#xD;
+      RAMJobStore initialized.&#xD;
+info: Quartz.Simpl.RAMJobStore[0]&#xD;
+      RAMJobStore initialized.&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Quartz Scheduler 3.14.0.0 - 'QuartzScheduler' with instanceId 'NON_CLUSTERED' initialized&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Quartz Scheduler 3.14.0.0 - 'QuartzScheduler' with instanceId 'NON_CLUSTERED' initialized&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Quartz Scheduler 3.14.0.0 - 'QuartzScheduler' with instanceId 'NON_CLUSTERED' initialized&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 10&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 10&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using thread pool 'Quartz.Simpl.DefaultThreadPool', size: 10&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False&#xD;
+info: Quartz.Impl.StdSchedulerFactory[0]&#xD;
+      Using job store 'Quartz.Simpl.RAMJobStore', supports persistence: False, clustered: False&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED started.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED started.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED started.&#xD;
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]&#xD;
+      Error status code 'Internal' with detail 'An unexpected error occurred.' raised.&#xD;
+warn: Microsoft.EntityFrameworkCore.Query[20504]&#xD;
+      Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w =&gt; w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+[xUnit.net 00:00:16.33]       System.TimeoutException : The operation has timed out.&#xD;
+[xUnit.net 00:00:16.33]       Stack Trace:&#xD;
+[xUnit.net 00:00:16.33]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:16.33]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:16.33]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs(70,0): at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule()&#xD;
+[xUnit.net 00:00:16.33]         --- End of stack trace from previous location ---&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Query[10100]&#xD;
+      An exception occurred while iterating over the results of a query for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+fail: Microsoft.EntityFrameworkCore.Query[10100]&#xD;
+      An exception occurred while iterating over the results of a query for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+fail: Microsoft.EntityFrameworkCore.Query[10100]&#xD;
+      An exception occurred while iterating over the results of a query for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+fail: Quartz.Core.JobRunShell[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an unhandled Exception: &#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+fail: Quartz.Core.JobRunShell[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an unhandled Exception: &#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+fail: Quartz.Core.JobRunShell[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an unhandled Exception: &#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+fail: Quartz.Core.ErrorLogger[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an exception.&#xD;
+      Quartz.SchedulerException: Job threw an unhandled exception.&#xD;
+       ---&gt; System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace --- [See nested exception: System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)]&#xD;
+fail: Quartz.Core.ErrorLogger[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an exception.&#xD;
+      Quartz.SchedulerException: Job threw an unhandled exception.&#xD;
+       ---&gt; System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace --- [See nested exception: System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)]&#xD;
+fail: Quartz.Core.ErrorLogger[0]&#xD;
+      Job DEFAULT.GenerateShiftsJob threw an exception.&#xD;
+      Quartz.SchedulerException: Job threw an unhandled exception.&#xD;
+       ---&gt; System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace --- [See nested exception: System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)&#xD;
+         at Phoenix.Core.Application.Shifts.Commands.ComposeShiftForTeamCommandHandler.Handle(ComposeShiftForTeamCommand request, CancellationToken cancellationToken) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Shifts\Commands\ComposeShiftForTeamCommand.cs:line 15&#xD;
+         at MediatR.Wrappers.RequestHandlerWrapperImpl`1.&lt;&gt;c__DisplayClass1_0.&lt;&lt;Handle&gt;g__Handler|0&gt;d.MoveNext()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Phoenix.Core.Scheduler.Jobs.GenerateShiftsJob.Execute(IJobExecutionContext context) in C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Infrastructure\Phoenix.Core.Scheduler\Jobs\GenerateShiftsJob.cs:line 11&#xD;
+         at Quartz.Core.JobRunShell.Run(CancellationToken cancellationToken)]&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Query[10100]&#xD;
+      An exception occurred while iterating over the results of a query for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()&#xD;
+info: Grpc.AspNetCore.Server.ServerCallHandler[7]&#xD;
+      Error status code 'Internal' with detail 'An unexpected error occurred.' raised.&#xD;
+[xUnit.net 00:00:16.52]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:16.52]       Expected: NotFound&#xD;
+[xUnit.net 00:00:16.52]       Actual:   Internal&#xD;
+[xUnit.net 00:00:16.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:16.52]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(69,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_NotFoundException()&#xD;
+[xUnit.net 00:00:16.52]         --- End of stack trace from previous location ---&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+[xUnit.net 00:00:19.36]       Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+[xUnit.net 00:00:19.36]       ---- System.TimeoutException : Timeout during reading attempt&#xD;
+[xUnit.net 00:00:19.36]       Stack Trace:&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+[xUnit.net 00:00:19.36]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:00:19.36]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:19.36]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:19.36]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs(25,0): at Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits()&#xD;
+[xUnit.net 00:00:19.36]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs(41,0): at Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits()&#xD;
+[xUnit.net 00:00:19.36]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:19.36]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:19.36]         &#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; System.TimeoutException: The operation has timed out.&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]       System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+[xUnit.net 00:00:31.64]       ---- System.TimeoutException : The operation has timed out.&#xD;
+[xUnit.net 00:00:31.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs(18,0): at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(29,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync()&#xD;
+[xUnit.net 00:00:31.64]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(87,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnits_ShouldHandle_InternalServerError()&#xD;
+[xUnit.net 00:00:31.64]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:31.64]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:31.64]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+[xUnit.net 00:00:34.37]       System.TimeoutException : The operation has timed out.&#xD;
+[xUnit.net 00:00:34.37]       Stack Trace:&#xD;
+[xUnit.net 00:00:34.37]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:34.37]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.37]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs(50,0): at Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter()&#xD;
+[xUnit.net 00:00:34.37]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Incidents\IncidentTests.cs(79,0): at Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter()&#xD;
+[xUnit.net 00:00:34.37]         --- End of stack trace from previous location ---&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED shutting down.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED paused.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED Shutdown complete.&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+[xUnit.net 00:00:34.46]       Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+[xUnit.net 00:00:34.46]       ---- System.TimeoutException : Timeout during reading attempt&#xD;
+[xUnit.net 00:00:34.46]       Stack Trace:&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+[xUnit.net 00:00:34.46]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:00:34.46]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:34.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:34.46]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs(138,0): at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts()&#xD;
+[xUnit.net 00:00:34.46]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:34.46]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:34.46]         &#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+[xUnit.net 00:00:49.46]       System.TimeoutException : The operation has timed out.&#xD;
+[xUnit.net 00:00:49.46]       Stack Trace:&#xD;
+[xUnit.net 00:00:49.46]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED shutting down.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED paused.&#xD;
+[xUnit.net 00:00:49.46]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:49.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(IsolationLevel isolationLevel, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.46]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.BeginTransactionAsync(CancellationToken cancellationToken)&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED Shutdown complete.&#xD;
+[xUnit.net 00:00:49.46]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Shifts\ShiftCommandsTests.cs(28,0): at Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift()&#xD;
+[xUnit.net 00:00:49.46]         --- End of stack trace from previous location ---&#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]       System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+[xUnit.net 00:00:49.72]       ---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+[xUnit.net 00:00:49.72]       -------- System.TimeoutException : Timeout during reading attempt&#xD;
+[xUnit.net 00:00:49.72]       Stack Trace:&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs(18,0): at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(29,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync()&#xD;
+[xUnit.net 00:00:49.72]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(39,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_Unit()&#xD;
+[xUnit.net 00:00:49.72]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:49.72]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+[xUnit.net 00:00:49.72]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:00:49.72]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:00:49.72]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:00:49.72]         &#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]       System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+[xUnit.net 00:01:07.81]       ---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+[xUnit.net 00:01:07.81]       -------- System.TimeoutException : Timeout during reading attempt&#xD;
+[xUnit.net 00:01:07.81]       Stack Trace:&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs(18,0): at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(29,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync()&#xD;
+[xUnit.net 00:01:07.81]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(116,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateUnit_ShouldReturnValidResponse_WhenDataIsValid()&#xD;
+[xUnit.net 00:01:07.81]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:07.81]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+[xUnit.net 00:01:07.81]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:01:07.81]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:07.81]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:01:07.81]         &#xD;
+fail: Microsoft.EntityFrameworkCore.Database.Connection[20004]&#xD;
+      An error occurred using the connection to database 'phoenix_core' on server 'tcp://tsk-db-phx-dev-phoenixcore-pg-master.pujak.ru:5432'.&#xD;
+fail: Microsoft.EntityFrameworkCore.Update[10000]&#xD;
+      An exception occurred in the database while saving changes for context type 'Phoenix.Core.Persistence.Context.ApplicationDbContext'.&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      System.InvalidOperationException: An exception has been raised that is likely due to a transient failure.&#xD;
+       ---&gt; Npgsql.NpgsqlException (0x80004005): Exception while reading from stream&#xD;
+       ---&gt; System.TimeoutException: Timeout during reading attempt&#xD;
+         at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+         at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+         at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         --- End of inner exception stack trace ---&#xD;
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED shutting down.&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED paused.&#xD;
+[xUnit.net 00:01:25.88]       System.InvalidOperationException : An exception has been raised that is likely due to a transient failure.&#xD;
+[xUnit.net 00:01:25.88]       ---- Npgsql.NpgsqlException : Exception while reading from stream&#xD;
+[xUnit.net 00:01:25.88]       -------- System.TimeoutException : Timeout during reading attempt&#xD;
+[xUnit.net 00:01:25.88]       Stack Trace:&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+info: Quartz.Core.QuartzScheduler[0]&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+      Scheduler QuartzScheduler_$_NON_CLUSTERED Shutdown complete.&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Core\Phoenix.Core.Application\Units\Commands\CreateUnitSeverityCommand.cs(18,0): at Phoenix.Core.Application.Units.Commands.CreateUnitSeverityCommandHandler.Handle(CreateUnitSeverityCommand request, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(29,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateSeverityIdAsync()&#xD;
+[xUnit.net 00:01:25.88]         C:\Projects\Backend\LC\phoenix-core-v2\Phoenix.Core\Test\Phoenix.Core.Api.Test\Units\UnitServiceTests.cs(149,0): at Phoenix.Core.Api.Test.Units.UnitServiceTests.RemoveUnit_ShouldRemove_UnitFromDatabase()&#xD;
+[xUnit.net 00:01:25.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:01:25.88]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.Internal.NpgsqlReadBuffer.&lt;Ensure&gt;g__EnsureLong|54_0(NpgsqlReadBuffer buffer, Int32 count, Boolean async, Boolean readingNotifications)&#xD;
+[xUnit.net 00:01:25.88]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource.GetResult(Int16 token)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)&#xD;
+[xUnit.net 00:01:25.88]            at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.PostgresDatabaseInfo.LoadBackendTypes(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.PostgresDatabaseInfo.LoadPostgresInfo(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.PostgresDatabaseInfoFactory.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.Internal.NpgsqlDatabaseInfo.Load(NpgsqlConnector conn, NpgsqlTimeout timeout, Boolean async)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.NpgsqlDataSource.Bootstrap(NpgsqlConnector connector, NpgsqlTimeout timeout, Boolean forceReload, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.Internal.NpgsqlConnector.Open(NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.PoolingDataSource.OpenNewConnector(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.PoolingDataSource.&lt;Get&gt;g__RentAsync|33_0(NpgsqlConnection conn, NpgsqlTimeout timeout, Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.NpgsqlConnection.&lt;Open&gt;g__OpenAsync|42_0(Boolean async, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]            at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)&#xD;
+[xUnit.net 00:01:25.88]         ----- Inner Stack Trace -----&#xD;
+[xUnit.net 00:01:25.88]         &#xD;
+[xUnit.net 00:01:25.88]   Finished:    Phoenix.Core.Api.Test&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:15.3206981+05:00">
+        <Text>[xUnit.net 00:00:16.33]     Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeForTeamWithEmptyDutySchedule [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:15.5094059+05:00">
+        <Text>[xUnit.net 00:00:16.52]     Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_NotFoundException [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:18.3477252+05:00">
+        <Text>[xUnit.net 00:00:19.36]     Phoenix.Core.Api.Test.Incidents.IncidentTests.GetBusinessUnitHardDependedUnits_ReturnsTechUnits [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:30.6306523+05:00">
+        <Text>[xUnit.net 00:00:31.64]     Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnits_ShouldHandle_InternalServerError [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:33.3576836+05:00">
+        <Text>[xUnit.net 00:00:34.37]     Phoenix.Core.Api.Test.Incidents.IncidentTests.CreateIncidentOnBusinessUnit_UsesSelectedTechUnitAsErrorEmitter [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:33.4477362+05:00">
+        <Text>[xUnit.net 00:00:34.46]     Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.ComposeShiftForTeamCommand_ShouldComposeShiftForTeamWithShifts [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:48.4522190+05:00">
+        <Text>[xUnit.net 00:00:49.46]     Phoenix.Core.Api.Test.Shifts.ShiftCommandsTests.AddShiftCommand_AddsNewShiftForUser_ShouldAddNewShift [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:31:48.7113520+05:00">
+        <Text>[xUnit.net 00:00:49.72]     Phoenix.Core.Api.Test.Units.UnitServiceTests.GetUnit_ShouldReturn_Unit [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:32:06.8000252+05:00">
+        <Text>[xUnit.net 00:01:07.81]     Phoenix.Core.Api.Test.Units.UnitServiceTests.CreateUnit_ShouldReturnValidResponse_WhenDataIsValid [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="LEGION" outcome="Error" timestamp="2026-02-05T14:32:24.8721727+05:00">
+        <Text>[xUnit.net 00:01:25.88]     Phoenix.Core.Api.Test.Units.UnitServiceTests.RemoveUnit_ShouldRemove_UnitFromDatabase [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

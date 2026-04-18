@@ -1,0 +1,27 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Phoenix.Core/" />
+  <Folder Name="/Phoenix.Core/Core/">
+    <Project Path="Phoenix.Core/Core/Phoenix.Core.Application/Phoenix.Core.Application.csproj" />
+    <Project Path="Phoenix.Core/Core/Phoenix.Core.Domain/Phoenix.Core.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Phoenix.Core/Infrastructure/">
+    <Project Path="Phoenix.Core/Infrastructure/Phoenix.Core.MessageBroker/Phoenix.Core.MessageBroker.csproj" />
+    <Project Path="Phoenix.Core/Infrastructure/Phoenix.Core.Scheduler/Phoenix.Core.Scheduler.csproj" />
+  </Folder>
+  <Folder Name="/Phoenix.Core/Persistence/">
+    <File Path="Phoenix.Core/Persistence/appsettings.Development.json" />
+    <Project Path="Phoenix.Core/Persistence/Phoenix.Core.Persistence/Phoenix.Core.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Phoenix.Core/Presentation/">
+    <Project Path="Phoenix.Core/Presentation/Phoenix.Core.API/Phoenix.Core.API.csproj" />
+    <Project Path="Phoenix.Core/Presentation/Phoenix.Core.Protos/Phoenix.Core.Protos.csproj" />
+  </Folder>
+  <Folder Name="/Phoenix.Core/Test/">
+    <Project Path="Phoenix.Core/Test/Phoenix.Core.Api.Test/Phoenix.Core.Api.Test.csproj" />
+  </Folder>
+</Solution>

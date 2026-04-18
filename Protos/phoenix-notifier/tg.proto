@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/empty.proto";
+
+message SendMessageRequest {
+  string chatId = 1;
+  string message = 2;
+}
+
+message SendMessageResponse {
+  string id = 1;
+  string chatId = 2;
+  string messageId = 3;
+  string type = 4;
+  string text = 5;
+}
+
+service MessageService {
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse);
+}

@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  phoenix-core-postgres:
+    image: library/postgres:13.3
+    container_name: phoenix-core-postgres
+    restart: always
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: 
+      POSTGRES_PASSWORD: 
+      POSTGRES_DB: 
+    ports:
+      - ":"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+  phoenix-core-redis:
+    image: redis:6.2-alpine
+    container_name: phoenix-core-redis
+    restart: always
+    ports:
+      - ":"
+    command: redis-server --save 20 1 --loglevel warning
+    volumes:
+      - redis_data:/data
+volumes:
+  pg_data:
+  redis_data:

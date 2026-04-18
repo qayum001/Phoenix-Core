@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "google/protobuf/wrappers.proto";
+
+import "common/id.proto";
+import "common/empty.proto";
+
+enum ThresholdDirection {
+  EQUAL = 0;
+  LESS = 1;
+  GREATER = 2;
+}
+
+message GetRawMetricValueRequest {
+  string query = 1;
+  int64 unixTime = 2;
+}
+
+message GetMetricValueRequest {
+  Id id = 1;
+  int64 unixTime = 2;
+}
+
+message AddMetricRequest {
+    string severity = 1;
+    string title = 2;
+    string description = 3;
+    string query = 4;
+    double threshold = 5;
+    ThresholdDirection thresholdDirection = 6;
+    optional string runbookLinkTemplate = 7;
+    optional string monitoringLinkTemplate = 8;
+}
+
+message MetricResponse {
+  Id id = 1;
+  string severity = 2;
+  string title = 3;
+  string description = 4;
+  string query = 5;
+  double threshold = 6;
+  ThresholdDirection thresholdDirection = 7;
+  optional string runbookLinkTemplate = 8;
+  optional string monitoringLinkTemplate = 9;
+}
+
+message MetricListResponse {
+  repeated MetricResponse metrics = 1;
+}
+
+message MetricValueResponse {
+  string data = 1;
+}
+
+service MetricService {
+  rpc GetMetrics(Empty) returns (MetricListResponse);
+  rpc GetMetric(Id) returns (MetricResponse);
+  rpc GetRawMetricValue(GetRawMetricValueRequest) returns (MetricValueResponse);
+  rpc GetMetricValue(GetMetricValueRequest) returns (MetricValueResponse);
+  rpc AddMetric(AddMetricRequest) returns (MetricResponse);
+}

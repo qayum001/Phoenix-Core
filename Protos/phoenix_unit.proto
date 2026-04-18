@@ -1,0 +1,58 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "phoenix_team.proto";
+import "common/empty.proto";
+import "common/id.proto";
+import "common/new_value.proto";
+
+message UnitResponse {
+  Id id = 1;
+  string name = 2;
+  double severity = 3;
+  string type = 4;
+  repeated Id subUnitsIds = 5;
+  repeated TeamResponse teams = 6;
+}
+
+message UnitsResponse {
+  repeated UnitResponse units = 1;
+}
+
+message CreateUnitRequest {
+  string name = 1;
+  string description = 2;
+  double severity = 3;
+  string type = 4;
+  Id parentId = 5;
+}
+
+message UpdateUnitRequest {
+  Id id = 1;
+  NewValue name = 2;
+  optional double severity = 3;
+  repeated Id subUnitsIds = 4;
+}
+
+message AddTeamRequest {
+  Id unitId = 1;
+  Id teamId = 2;
+}
+
+message AddMetricToUnitRequest {
+  Id metricId = 1;
+  Id unitId = 2;
+  int32 influenceLevel = 3;
+}
+
+service UnitService {
+  rpc GetUnit (Id) returns (UnitResponse);
+  rpc CreateUnit (CreateUnitRequest) returns (UnitResponse);
+  rpc UpdateUnit (UpdateUnitRequest) returns (UnitResponse);
+  rpc DeleteUnit (Id) returns (Empty);
+  rpc AddTeamToUnit (AddTeamRequest) returns (UnitResponse);
+  rpc GetUnits (Empty) returns (UnitsResponse);
+  rpc AddMetricToUnit(AddMetricToUnitRequest) returns (Empty);
+}

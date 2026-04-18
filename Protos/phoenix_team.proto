@@ -1,0 +1,62 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/empty.proto";
+import "common/id.proto";
+import "common/new_value.proto";
+
+message TeamResponse {
+  Id id = 1;
+  string name = 2;
+  string type = 3;
+  sint32 level = 4;
+}
+
+message TeamWithMembersResponse {
+  TeamResponse TeamResponse = 1;
+  repeated TeamMember members = 2;
+}
+
+message MakeAvailableForDutyRequest{
+  Id teamId = 1;
+  Id memberId = 2;
+}
+
+message TeamMember {
+  Id id = 1;
+  string Name = 2;
+  string Role = 3;
+}
+
+message TeamsResponse {
+  repeated TeamResponse teams = 1;
+}
+
+message CreateTeamRequest {
+  string name = 1;
+  string type = 2;
+}
+
+message UpdateTeamRequest {
+  Id id = 1;
+  NewValue name = 2;
+  NewValue type = 3;
+}
+
+message AddNewMemberRequest {
+  Id teamId = 1;
+  Id memberId = 2;
+  string role = 4; // TODO: сделать таблицу роли в бд, и добавлять её через id(или другой ключ)
+}
+
+service TeamService {
+  rpc GetTeam (Id) returns (TeamWithMembersResponse);
+  rpc GetTeams (Empty) returns (TeamsResponse);
+  rpc CreateTeam (CreateTeamRequest) returns (TeamResponse);
+  rpc UpdateTeam (UpdateTeamRequest) returns (TeamResponse);
+  rpc DeleteTeam (Id) returns (Empty);
+  rpc AddNewMember (AddNewMemberRequest) returns (TeamWithMembersResponse);
+  rpc MakeAvailableForDuty (MakeAvailableForDutyRequest) returns (Empty);
+}

@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+message Empty {}
+
+message Response {
+  string message = 1;
+  string status = 2;
+}

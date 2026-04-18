@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+message NewValue {
+  string value = 1;
+  bool hasNewValue = 2;
+}

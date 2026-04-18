@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+import "common/empty.proto";
+import "common/id.proto";
+
+message AlertListResponse {
+  repeated AlertResponse alerts = 1;
+}
+
+message AlertResponse {
+  Id id = 1;
+  Id metricId = 2;
+  string severity = 3;
+  string status = 4;
+  map<string, string> labels = 5;
+  string summary = 6;
+  string description = 7;
+  int64 openedAt = 8;
+  optional int64 resolvedAt = 9;
+  optional string runbookLink = 10;
+  optional string monitoringLink = 11;
+}
+
+service AlertService {
+  rpc GetAlerts(Empty) returns (AlertListResponse);
+  rpc GetActiveAlerts(Empty) returns (AlertListResponse);
+  rpc ConfirmAlert(Id) returns (Empty);
+  rpc DeclineAlert(Id) returns (Empty);
+}

@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/empty.proto";
+import "common/id.proto";
+
+message CreateSubscriptionRequest {
+  Id unitId = 1;
+  Id addressId = 2;
+  int32 level = 3;
+  bool hasChildUnits = 4;
+}
+
+message SubscriptionResponse {
+  Id id = 1;
+  Id unitId = 2;
+  Id addressId = 3;
+  int32 level = 4;
+  bool hasChildUnits = 5;
+}
+
+service SubscriptionService {
+  rpc CreateSubscription(CreateSubscriptionRequest) returns (SubscriptionResponse);
+  rpc GetSubscription(Id) returns (SubscriptionResponse);
+  rpc DeleteSubscription(Id) returns (Empty);
+}

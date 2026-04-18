@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+message Id {
+  string id = 1;
+}

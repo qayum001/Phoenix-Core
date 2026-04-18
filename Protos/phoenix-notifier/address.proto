@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package phoenix;
+option go_package = "pkg/proto";
+
+import "common/empty.proto";
+import "common/id.proto";
+
+message CreateAddressRequest {
+  string type = 1;
+  string value = 2;
+  bool isPointer = 3;
+}
+
+message AddressResponse {
+  Id id = 1;
+  string type = 2;
+  string value = 3;
+  bool isPointer = 4;
+}
+
+message AddressTypesResponse{
+  repeated string types = 1;
+}
+
+service AddressService {
+  rpc GetAddressTypes(Empty) returns (AddressTypesResponse);
+  rpc CreateAddress(CreateAddressRequest) returns (AddressResponse);
+  rpc GetAddressById(Id) returns (AddressResponse);
+  rpc DeleteAddress(Id) returns (Empty);
+}
